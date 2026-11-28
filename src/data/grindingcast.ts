@@ -2,6 +2,9 @@ import bloodborne from '../assets/grindingcast/bloodborne.webp';
 import borderlands from '../assets/grindingcast/borderlands-2.webp';
 import dragonAge from '../assets/grindingcast/dragon-age-inquisition.webp';
 import dragonQuest6 from '../assets/grindingcast/dragon-quest-vi.webp';
+import falharFazParte from '../assets/grindingcast/falhar-faz-parte.webp';
+import fromSoftware from '../assets/grindingcast/fromsoftware.webp';
+import somMusicaRpg from '../assets/grindingcast/som-musica-rpg.webp';
 import eRuimEuGosto from '../assets/grindingcast/e-ruim-eu-gosto.webp';
 import jogosDeGuerra from '../assets/grindingcast/jogos-de-guerra-em-miniatura.webp';
 import liesOfP from '../assets/grindingcast/lies-of-p.webp';
@@ -68,14 +71,14 @@ const all = [...PEOPLE];
 
 /** In date order. Dates are YYYY-MM-DD. */
 export const episodes: Episode[] = [
-  { id: 'som-musica-rpg', kind: 'episode', title: 'Som, Música, RPG!', record: '2027-01-10', deadline: '2027-04-12', people: ['Muriel', 'Caio', 'Chrys'], tags: ['fria'] },
+  { id: 'som-musica-rpg', kind: 'episode', title: 'Som, Música, RPG!', record: '2027-01-10', deadline: '2027-04-12', people: ['Muriel', 'Caio', 'Chrys'], tags: ['fria'], art: somMusicaRpg },
   { id: 'metal-slug-tactics', kind: 'episode', title: 'Metal Slug Tactics', record: '2027-01-24', deadline: '2027-04-26', people: ['Muriel', 'Gustavo', 'Manoel'], art: metalSlug },
-  { id: 'fromsoftware', kind: 'episode', title: 'FromSoftware', record: '2027-02-07', deadline: '2027-05-10', people: ['Caio', 'Manoel', 'Gustavo'], tags: ['complexo'] },
+  { id: 'fromsoftware', kind: 'episode', title: 'FromSoftware', record: '2027-02-07', deadline: '2027-05-10', people: ['Caio', 'Manoel', 'Gustavo'], tags: ['complexo'], art: fromSoftware },
   { id: 'reuniao-2027-02', kind: 'meeting', title: 'Reunião', record: '2027-02-14', people: all },
   { id: 'marvel-ultimate-alliance-3', kind: 'episode', title: 'Marvel Ultimate Alliance 3', record: '2027-02-21', deadline: '2027-05-24', people: ['Chrys', 'Torrente'], guests: ['Marcelo Player'], platform: 'Switch', ...shelf('switch-marvel-ultimate-alliance-3') },
   { id: 'historia-dos-wrpgs-anos-80', kind: 'episode', title: 'História dos WRPGs: anos 80', record: '2027-03-14', deadline: '2027-06-14', people: ['Chrys', 'Caio', 'Manoel'], tags: ['complexo'] },
   { id: 'ultima-underworld', kind: 'episode', title: 'Ultima Underworld', record: '2027-03-28', deadline: '2027-06-28', people: ['Manoel', 'Caio', 'Gustavo'], art: ultimaUnderworld },
-  { id: 'falhar-faz-parte', kind: 'episode', title: 'Falhar faz parte', record: '2027-04-11', deadline: '2027-07-12', people: ['Caio', 'Muriel', 'Gustavo'], tags: ['fria'] },
+  { id: 'falhar-faz-parte', kind: 'episode', title: 'Falhar faz parte', record: '2027-04-11', deadline: '2027-07-12', people: ['Caio', 'Muriel', 'Gustavo'], tags: ['fria'], art: falharFazParte },
   { id: 'reuniao-2027-04', kind: 'meeting', title: 'Reunião', record: '2027-04-18', people: all },
   { id: 'bloodborne', kind: 'episode', title: 'Bloodborne', record: '2027-04-25', deadline: '2027-07-26', people: ['Manoel', 'Caio', 'Gustavo'], art: bloodborne },
   { id: 'persona-4-revival', kind: 'episode', title: 'Persona 4 Revival', record: '2027-05-09', deadline: '2027-08-16', people: ['Muriel', 'Torrente', 'Chrys'], platform: 'PC', art: persona4 },

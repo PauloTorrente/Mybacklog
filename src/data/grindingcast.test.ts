@@ -34,7 +34,7 @@ describe('GrindingCast agenda', () => {
     expect(meetings).toHaveLength(6);
   });
 
-  it("splits the agenda per person (Torrente's first agenda plus 'É ruim, eu gosto, e daí?')", () => {
+  it("splits the agenda per person (Torrente's is his first agenda)", () => {
     expect(recordingsFor('Torrente').map((e) => e.title)).toEqual([
       'Marvel Ultimate Alliance 3',
       'Persona 4 Revival',
@@ -44,10 +44,9 @@ describe('GrindingCast agenda', () => {
       'Pokémon Omega Ruby / Alpha Sapphire',
       'Pokémon Ventos e Ondas',
       'Borderlands 2',
-      'É ruim, eu gosto, e daí?',
     ]);
     expect(recordingsFor('todos').every((e) => e.kind !== 'meeting')).toBe(true);
-    expect(monthlyLoad('Torrente').reduce((a, b) => a + b, 0)).toBe(9);
+    expect(monthlyLoad('Torrente').reduce((a, b) => a + b, 0)).toBe(8);
   });
 
   it('counts whole days, ignoring the time of day', () => {
@@ -56,7 +55,7 @@ describe('GrindingCast agenda', () => {
   });
 
   it('picks the next recording per person and tracks late ones', () => {
-    expect(nextEpisode(on('2026-11-27'))?.title).toBe('Som, Música, RPG!');
+    expect(nextEpisode(on('2026-11-27'))?.title).toBe('Metal Slug Tactics');
     expect(nextEpisode(on('2026-11-27'), 'Torrente')?.title).toBe('Marvel Ultimate Alliance 3');
     expect(nextEpisode(on('2027-02-22'), 'Torrente')?.title).toBe('Persona 4 Revival');
     expect(nextMeeting(on('2027-02-15'))?.record).toBe('2027-04-18');
@@ -66,9 +65,20 @@ describe('GrindingCast agenda', () => {
     expect(statusOf(mua3, on('2027-05-25'))).toBe('closed');
   });
 
+  it('only has game episodes (no topics, no Questlog) and meetings', () => {
+    expect(episodes.filter((e) => e.kind === 'episode')).toHaveLength(17);
+    expect(episodes.every((e) => e.kind === 'meeting' || (e.art && e.deadline))).toBe(true);
+    expect(episodes.map((e) => e.title)).not.toContain('FromSoftware');
+  });
+
   it('flags a person with two recordings less than a week apart', () => {
-    const chrys = tightPairs('Chrys').map((p) => `${p.a.title} > ${p.b.title}: ${p.days}`);
-    expect(chrys).toContain('Som, Música, RPG! > Questlog: 5');
+    // The agenda is kept in date order, so the made-up recording goes in its place.
+    const withTest = [
+      ...episodes,
+      { id: 'teste', kind: 'episode' as const, title: 'Teste', record: '2027-01-27', deadline: '2027-04-27', people: ['Gustavo' as const] },
+    ].sort((a, b) => a.record.localeCompare(b.record));
+    const tight = tightPairs('Gustavo', withTest).map((p) => `${p.a.title} > ${p.b.title}: ${p.days}`);
+    expect(tight).toEqual(['Metal Slug Tactics > Teste: 3']);
     expect(tightPairs('Torrente')).toEqual([]);
   });
 

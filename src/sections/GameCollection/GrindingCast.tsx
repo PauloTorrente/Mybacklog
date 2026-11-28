@@ -29,7 +29,6 @@ import {
   weeksText,
   type Episode,
   type Kind,
-  type Tag,
   type Who,
 } from '../../data/grindingcast';
 
@@ -192,9 +191,7 @@ export function GrindingCastGate({ onUnlock, onCancel }: { onUnlock: () => void;
 
 /* ---------------------------------------------------------------- presentation */
 
-const TEAL = '#0E7490';
-const KIND_LABEL: Record<Kind, string> = { episode: 'GrindingCast', questlog: 'Questlog', meeting: 'Reunião' };
-const TAG_LABEL: Record<Tag, string> = { fria: 'Pauta fria', complexo: 'Complexo' };
+const KIND_LABEL: Record<Kind, string> = { episode: 'GrindingCast', meeting: 'Reunião' };
 const WINDOW_KEY = 'grindingcast-janela';
 
 function readWindow(): Who {
@@ -435,9 +432,7 @@ const Gantt = styled.div`
     background: repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.16) 0 1px, transparent 1px calc(100% / var(--months)));
   }
   .window { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: linear-gradient(90deg, rgba(242, 106, 27, 0.55), rgba(242, 106, 27, 0.12)); transform-origin: left center; }
-  .questlog .window { background: linear-gradient(90deg, rgba(14, 116, 144, 0.5), rgba(14, 116, 144, 0.1)); }
   .pin { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: ${ORANGE}; border: 4px solid ${YELLOW}; box-shadow: 0 4px 12px rgba(194, 65, 12, 0.45); }
-  .questlog .pin { background: ${TEAL}; border-color: #A5F3FC; box-shadow: 0 4px 12px rgba(14, 116, 144, 0.4); }
   .pin.next { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
   .end { position: absolute; top: 50%; width: 3px; height: 18px; margin: -9px 0 0 -1px; border-radius: 2px; background: rgba(194, 65, 12, 0.5); }
   .today { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: ${RED}; }
@@ -468,7 +463,6 @@ const Legend = styled.div`
   span { display: inline-flex; align-items: center; gap: 0.4rem; }
   i { display: inline-block; }
   .ep { width: 12px; height: 12px; border-radius: 50%; background: ${ORANGE}; box-shadow: 0 0 0 3px ${YELLOW}; }
-  .ql { width: 12px; height: 12px; border-radius: 50%; background: ${TEAL}; box-shadow: 0 0 0 3px #A5F3FC; }
   .win { width: 24px; height: 6px; border-radius: 3px; background: rgba(242, 106, 27, 0.45); }
   .dash { width: 24px; border-top: 2px dashed ${RED}; }
   .now { width: 2px; height: 14px; background: ${RED}; }
@@ -496,15 +490,12 @@ const Card = styled(motion.li)<{ $next: boolean }>`
 
   .banner { position: relative; background-size: cover; background-position: center; background-color: ${NIGHT}; }
   .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(31, 19, 8, 0.7), transparent 60%); }
-  /* Topics without a game: a poster drawn from the title. */
+  /* A game without art yet: a poster drawn from the title. */
   .poster { position: absolute; inset: 0; display: grid; align-content: center; padding: 1rem 1.2rem 1.6rem; background: ${halftone}, linear-gradient(135deg, ${ORANGE}, ${ORANGE_DEEP}); color: #fff; }
-  .poster.questlog { background: ${halftone}, linear-gradient(135deg, #0891B2, ${TEAL}); }
   .poster b { font-family: ${({ theme }) => theme.font.heading}; font-size: 1.35rem; line-height: 1.1; text-shadow: 0 2px 0 rgba(31, 19, 8, 0.25); }
   .num { position: absolute; left: 0.8rem; bottom: 0.6rem; z-index: 1; font-family: ${({ theme }) => theme.font.heading}; font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1; }
   .corner { position: absolute; right: 0.7rem; top: 0.7rem; z-index: 1; display: flex; gap: 0.3rem; }
   .corner span { padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(31, 19, 8, 0.78); color: #fff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; }
-  .corner span.kind-questlog { background: ${TEAL}; }
-  .corner span.tag { background: ${YELLOW}; color: ${NIGHT}; }
   .box { position: absolute; right: 0.8rem; bottom: -30px; z-index: 2; width: 58px; border-radius: 6px; box-shadow: 0 8px 20px rgba(31, 19, 8, 0.4); }
   .flag { position: absolute; left: 0.8rem; top: 0.7rem; z-index: 1; padding: 0.2rem 0.6rem; border-radius: 999px; background: ${YELLOW}; color: ${NIGHT}; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
 
@@ -597,9 +588,9 @@ function Timeline({ list, next, today, who }: { list: Episode[]; next?: Episode;
         return (
           <div className={`row ${e.kind}`} key={e.id}>
             <span className="name">
-              <span className="t" title={e.title}>{e.kind === 'questlog' ? `Questlog · ${e.people.join(' e ')}` : e.title}</span>
+              <span className="t" title={e.title}>{e.title}</span>
               <small>
-                {who === 'todos' && e.kind !== 'questlog' && e.people.map((p) => <i key={p} style={{ background: PERSON_COLOR[p] }} title={p} />)}
+                {who === 'todos' && e.people.map((p) => <i key={p} style={{ background: PERSON_COLOR[p] }} title={p} />)}
                 {dayMonth(e.record)} ·{' '}
                 {days >= 0 ? countdown(days) : status === 'late' ? (e.deadline ? `atrasado, prazo em ${daysUntil(e.deadline, today)} dias` : 'atrasado') : 'prazo encerrado'}
               </small>
@@ -661,7 +652,7 @@ function PersonWindow({ who, active, today, index, onPick, register }: { who: Wh
         </span>
         {next && nextDays >= 0 ? (
           <span className="next">
-            próxima: <b>{next.kind === 'questlog' ? 'Questlog' : next.title}</b>, {dayMonth(next.record)} · {countdown(nextDays)}
+            próxima: <b>{next.title}</b>, {dayMonth(next.record)} · {countdown(nextDays)}
           </span>
         ) : (
           <span className="next">nada pela frente</span>
@@ -730,7 +721,6 @@ export function GrindingCast() {
             <span className="tags">
               <span className="tag">{who === 'todos' ? 'Próxima gravação' : `Próxima gravação de ${who}`}</span>
               <span className="tag soft">{KIND_LABEL[next.kind]}</span>
-              {next.tags?.map((t) => <span key={t} className="tag soft">{TAG_LABEL[t]}</span>)}
             </span>
             <h3 id="gc-next">{next.title}</h3>
             <People e={next} />
@@ -812,8 +802,7 @@ export function GrindingCast() {
           <small>{list.length} gravações. Quanto falta a partir de hoje, a data prevista e a folga até o prazo limite.</small>
         </h3>
         <Legend aria-hidden="true">
-          <span><i className="ep" /> GrindingCast</span>
-          <span><i className="ql" /> Questlog</span>
+          <span><i className="ep" /> Gravação prevista</span>
           <span><i className="dash" /> Quanto falta</span>
           <span><i className="win" /> Folga até o prazo</span>
           <span><i className="now" /> Hoje</span>
@@ -839,13 +828,12 @@ export function GrindingCast() {
             >
               <div className="banner" style={{ backgroundImage: e.art ? `url(${e.art})` : undefined }}>
                 {!e.art && (
-                  <div className={`poster ${e.kind}`} aria-hidden="true">
-                    <b>{e.kind === 'questlog' ? 'Questlog' : e.title}</b>
+                  <div className="poster" aria-hidden="true">
+                    <b>{e.title}</b>
                   </div>
                 )}
                 {isNext && <span className="flag">Próxima</span>}
                 <span className="corner">
-                  {e.tags?.map((t) => <span key={t} className="tag">{TAG_LABEL[t]}</span>)}
                   <span className={`kind-${e.kind}`}>{e.platform ? `${KIND_LABEL[e.kind]} · ${e.platform}` : KIND_LABEL[e.kind]}</span>
                 </span>
                 <span className="num" aria-hidden="true">#{i + 1}</span>
@@ -868,7 +856,7 @@ export function GrindingCast() {
                 {days > 1 && <span className="span">{spanText(e.record, today)} a partir de hoje</span>}
                 {tight.length > 0 && (
                   <span className="tight">
-                    Perto de outra gravação: {tight.map((o) => `${o.kind === 'questlog' ? 'Questlog' : o.title} (${dayMonth(o.record)})`).join(', ')}
+                    Perto de outra gravação: {tight.map((o) => `${o.title} (${dayMonth(o.record)})`).join(', ')}
                   </span>
                 )}
                 <span className="limit">Prazo limite: {e.deadline ? shortDate(e.deadline) : 'a confirmar'}</span>

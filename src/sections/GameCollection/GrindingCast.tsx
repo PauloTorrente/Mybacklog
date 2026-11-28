@@ -29,6 +29,7 @@ import {
   weeksText,
   type Episode,
   type Kind,
+  type Tag,
   type Who,
 } from '../../data/grindingcast';
 
@@ -192,6 +193,7 @@ export function GrindingCastGate({ onUnlock, onCancel }: { onUnlock: () => void;
 /* ---------------------------------------------------------------- presentation */
 
 const KIND_LABEL: Record<Kind, string> = { episode: 'GrindingCast', meeting: 'Reunião' };
+const TAG_LABEL: Record<Tag, string> = { fria: 'Pauta fria', complexo: 'Complexo' };
 const WINDOW_KEY = 'grindingcast-janela';
 
 function readWindow(): Who {
@@ -490,11 +492,12 @@ const Card = styled(motion.li)<{ $next: boolean }>`
 
   .banner { position: relative; background-size: cover; background-position: center; background-color: ${NIGHT}; }
   .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(31, 19, 8, 0.7), transparent 60%); }
-  /* A game without art yet: a poster drawn from the title. */
+  /* Topics without art: a poster drawn from the title. */
   .poster { position: absolute; inset: 0; display: grid; align-content: center; padding: 1rem 1.2rem 1.6rem; background: ${halftone}, linear-gradient(135deg, ${ORANGE}, ${ORANGE_DEEP}); color: #fff; }
   .poster b { font-family: ${({ theme }) => theme.font.heading}; font-size: 1.35rem; line-height: 1.1; text-shadow: 0 2px 0 rgba(31, 19, 8, 0.25); }
   .num { position: absolute; left: 0.8rem; bottom: 0.6rem; z-index: 1; font-family: ${({ theme }) => theme.font.heading}; font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1; }
   .corner { position: absolute; right: 0.7rem; top: 0.7rem; z-index: 1; display: flex; gap: 0.3rem; }
+  .corner span.tag { background: ${YELLOW}; color: ${NIGHT}; }
   .corner span { padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(31, 19, 8, 0.78); color: #fff; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; }
   .box { position: absolute; right: 0.8rem; bottom: -30px; z-index: 2; width: 58px; border-radius: 6px; box-shadow: 0 8px 20px rgba(31, 19, 8, 0.4); }
   .flag { position: absolute; left: 0.8rem; top: 0.7rem; z-index: 1; padding: 0.2rem 0.6rem; border-radius: 999px; background: ${YELLOW}; color: ${NIGHT}; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -721,6 +724,7 @@ export function GrindingCast() {
             <span className="tags">
               <span className="tag">{who === 'todos' ? 'Próxima gravação' : `Próxima gravação de ${who}`}</span>
               <span className="tag soft">{KIND_LABEL[next.kind]}</span>
+              {next.tags?.map((t) => <span key={t} className="tag soft">{TAG_LABEL[t]}</span>)}
             </span>
             <h3 id="gc-next">{next.title}</h3>
             <People e={next} />
@@ -834,6 +838,7 @@ export function GrindingCast() {
                 )}
                 {isNext && <span className="flag">Próxima</span>}
                 <span className="corner">
+                  {e.tags?.map((t) => <span key={t} className="tag">{TAG_LABEL[t]}</span>)}
                   <span className={`kind-${e.kind}`}>{e.platform ? `${KIND_LABEL[e.kind]} · ${e.platform}` : KIND_LABEL[e.kind]}</span>
                 </span>
                 <span className="num" aria-hidden="true">#{i + 1}</span>

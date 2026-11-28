@@ -2,6 +2,8 @@ import bloodborne from '../assets/grindingcast/bloodborne.webp';
 import borderlands from '../assets/grindingcast/borderlands-2.webp';
 import dragonAge from '../assets/grindingcast/dragon-age-inquisition.webp';
 import dragonQuest6 from '../assets/grindingcast/dragon-quest-vi.webp';
+import eRuimEuGosto from '../assets/grindingcast/e-ruim-eu-gosto.webp';
+import jogosDeGuerra from '../assets/grindingcast/jogos-de-guerra-em-miniatura.webp';
 import liesOfP from '../assets/grindingcast/lies-of-p.webp';
 import metalSlug from '../assets/grindingcast/metal-slug-tactics.webp';
 import persona4 from '../assets/grindingcast/persona-4-revival.webp';
@@ -35,6 +37,8 @@ export const PERSON_COLOR: Record<Person, string> = {
 };
 
 export type Kind = 'episode' | 'meeting';
+/** Topic episodes (no single game): a "cold" evergreen topic, or a complex one that needs research. */
+export type Tag = 'fria' | 'complexo';
 
 export interface Episode {
   id: string;
@@ -48,9 +52,10 @@ export interface Episode {
   people: Person[];
   /** Guests outside the crew. */
   guests?: string[];
+  tags?: Tag[];
   /** Only for the games Torrente plays (from the first agenda). */
   platform?: 'Switch' | '3DS' | 'PC';
-  /** Wide art for the banner (without it, a poster is drawn from the title). */
+  /** Wide art for the banner (topics without one get a poster drawn from the title). */
   art?: string;
   /** Box art, for games already on a shelf. */
   cover?: string;
@@ -63,10 +68,14 @@ const all = [...PEOPLE];
 
 /** In date order. Dates are YYYY-MM-DD. */
 export const episodes: Episode[] = [
+  { id: 'som-musica-rpg', kind: 'episode', title: 'Som, Música, RPG!', record: '2027-01-10', deadline: '2027-04-12', people: ['Muriel', 'Caio', 'Chrys'], tags: ['fria'] },
   { id: 'metal-slug-tactics', kind: 'episode', title: 'Metal Slug Tactics', record: '2027-01-24', deadline: '2027-04-26', people: ['Muriel', 'Gustavo', 'Manoel'], art: metalSlug },
+  { id: 'fromsoftware', kind: 'episode', title: 'FromSoftware', record: '2027-02-07', deadline: '2027-05-10', people: ['Caio', 'Manoel', 'Gustavo'], tags: ['complexo'] },
   { id: 'reuniao-2027-02', kind: 'meeting', title: 'Reunião', record: '2027-02-14', people: all },
   { id: 'marvel-ultimate-alliance-3', kind: 'episode', title: 'Marvel Ultimate Alliance 3', record: '2027-02-21', deadline: '2027-05-24', people: ['Chrys', 'Torrente'], guests: ['Marcelo Player'], platform: 'Switch', ...shelf('switch-marvel-ultimate-alliance-3') },
+  { id: 'historia-dos-wrpgs-anos-80', kind: 'episode', title: 'História dos WRPGs: anos 80', record: '2027-03-14', deadline: '2027-06-14', people: ['Chrys', 'Caio', 'Manoel'], tags: ['complexo'] },
   { id: 'ultima-underworld', kind: 'episode', title: 'Ultima Underworld', record: '2027-03-28', deadline: '2027-06-28', people: ['Manoel', 'Caio', 'Gustavo'], art: ultimaUnderworld },
+  { id: 'falhar-faz-parte', kind: 'episode', title: 'Falhar faz parte', record: '2027-04-11', deadline: '2027-07-12', people: ['Caio', 'Muriel', 'Gustavo'], tags: ['fria'] },
   { id: 'reuniao-2027-04', kind: 'meeting', title: 'Reunião', record: '2027-04-18', people: all },
   { id: 'bloodborne', kind: 'episode', title: 'Bloodborne', record: '2027-04-25', deadline: '2027-07-26', people: ['Manoel', 'Caio', 'Gustavo'], art: bloodborne },
   { id: 'persona-4-revival', kind: 'episode', title: 'Persona 4 Revival', record: '2027-05-09', deadline: '2027-08-16', people: ['Muriel', 'Torrente', 'Chrys'], platform: 'PC', art: persona4 },
@@ -82,9 +91,12 @@ export const episodes: Episode[] = [
   { id: 'pokemon-omega-ruby-alpha-sapphire', kind: 'episode', title: 'Pokémon Omega Ruby / Alpha Sapphire', record: '2027-09-12', deadline: '2027-12-13', people: ['Chrys', 'Torrente'], platform: '3DS', ...shelf('3ds-pokemon-omega-ruby') },
   // No Switch cover yet: the announcement art stands in.
   { id: 'pokemon-ventos-e-ondas', kind: 'episode', title: 'Pokémon Ventos e Ondas', record: '2027-09-26', deadline: '2027-12-27', people: ['Chrys', 'Torrente'], platform: 'Switch', art: pokemonWindsWaves },
+  { id: '9-anos-de-grindingcast', kind: 'episode', title: '9 anos de GrindingCast', record: '2027-10-10', deadline: '2028-01-10', people: ['Muriel', 'Chrys', 'Manoel', 'Gustavo'] },
   { id: 'reuniao-2027-10', kind: 'meeting', title: 'Reunião', record: '2027-10-17', people: all },
   { id: 'borderlands-2', kind: 'episode', title: 'Borderlands 2', record: '2027-10-24', deadline: '2028-01-24', people: ['Manoel', 'Gustavo', 'Torrente'], platform: 'PC', art: borderlands },
+  { id: 'e-ruim-eu-gosto-e-dai', kind: 'episode', title: 'É ruim, eu gosto, e daí?', record: '2027-11-14', deadline: '2028-02-07', people: ['Muriel', 'Caio', 'Torrente'], tags: ['fria'], art: eRuimEuGosto },
   { id: 'dragon-quest-vi', kind: 'episode', title: 'Dragon Quest VI: Realms of Revelation', record: '2027-11-28', deadline: '2028-02-21', people: ['Muriel', 'Caio', 'Chrys'], art: dragonQuest6 },
+  { id: 'antes-do-rpg-eletronico-vol-1', kind: 'episode', title: 'Antes do RPG Eletrônico, vol. 1: Jogos de Guerra em Miniatura', record: '2027-12-03', deadline: '2028-03-06', people: ['Chrys', 'Caio', 'Gustavo'], tags: ['complexo'], art: jogosDeGuerra },
   { id: 'ultima-vii-the-black-gate', kind: 'episode', title: 'Ultima VII: The Black Gate', record: '2027-12-10', deadline: '2028-03-20', people: ['Manoel', 'Caio', 'Chrys'], art: ultima7 },
   { id: 'reuniao-2027-12', kind: 'meeting', title: 'Reunião', record: '2027-12-17', people: all },
 ];

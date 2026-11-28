@@ -2,7 +2,8 @@ import bloodborne from '../assets/grindingcast/bloodborne.webp';
 import borderlands from '../assets/grindingcast/borderlands-2.webp';
 import dragonAge from '../assets/grindingcast/dragon-age-inquisition.webp';
 import dragonQuest6 from '../assets/grindingcast/dragon-quest-vi.webp';
-import falharFazParte from '../assets/grindingcast/falhar-faz-parte.webp';
+import falharFazParte from '../assets/grindingcast/falahr.webp';
+import historiaWrpgs from '../assets/grindingcast/wrpg.webp';
 import fromSoftware from '../assets/grindingcast/fromsoftware.webp';
 import somMusicaRpg from '../assets/grindingcast/som-musica-rpg.webp';
 import eRuimEuGosto from '../assets/grindingcast/e-ruim-eu-gosto.webp';
@@ -76,7 +77,7 @@ export const episodes: Episode[] = [
   { id: 'fromsoftware', kind: 'episode', title: 'FromSoftware', record: '2027-02-07', deadline: '2027-05-10', people: ['Caio', 'Manoel', 'Gustavo'], tags: ['complexo'], art: fromSoftware },
   { id: 'reuniao-2027-02', kind: 'meeting', title: 'Reunião', record: '2027-02-14', people: all },
   { id: 'marvel-ultimate-alliance-3', kind: 'episode', title: 'Marvel Ultimate Alliance 3', record: '2027-02-21', deadline: '2027-05-24', people: ['Chrys', 'Torrente'], guests: ['Marcelo Player'], platform: 'Switch', ...shelf('switch-marvel-ultimate-alliance-3') },
-  { id: 'historia-dos-wrpgs-anos-80', kind: 'episode', title: 'História dos WRPGs: anos 80', record: '2027-03-14', deadline: '2027-06-14', people: ['Chrys', 'Caio', 'Manoel'], tags: ['complexo'] },
+  { id: 'historia-dos-wrpgs-anos-80', kind: 'episode', title: 'História dos WRPGs: anos 80', record: '2027-03-14', deadline: '2027-06-14', people: ['Chrys', 'Caio', 'Manoel'], tags: ['complexo'], art: historiaWrpgs },
   { id: 'ultima-underworld', kind: 'episode', title: 'Ultima Underworld', record: '2027-03-28', deadline: '2027-06-28', people: ['Manoel', 'Caio', 'Gustavo'], art: ultimaUnderworld },
   { id: 'falhar-faz-parte', kind: 'episode', title: 'Falhar faz parte', record: '2027-04-11', deadline: '2027-07-12', people: ['Caio', 'Muriel', 'Gustavo'], tags: ['fria'], art: falharFazParte },
   { id: 'reuniao-2027-04', kind: 'meeting', title: 'Reunião', record: '2027-04-18', people: all },

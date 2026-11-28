@@ -40,7 +40,7 @@ export function PlatformMark({ id, size = 32, stacked = false }: { id: ShelfId; 
   const logo = (stacked && platformStackedLogos[id]) || platformLogos[id];
   return (
     <Box $size={size} aria-hidden="true">
-      {logo ? <img src={logo} alt="" loading="lazy" decoding="async" /> : <span className="text">{(id === 'amiibo' ? 'amiibo' : platformById.get(id)?.short)}</span>}
+      {logo ? <img src={logo} alt="" loading="lazy" decoding="async" /> : <span className="text">{(id === 'amiibo' ? 'amiibo' : id === 'grindingcast' ? 'GC' : platformById.get(id)?.short)}</span>}
     </Box>
   );
 }

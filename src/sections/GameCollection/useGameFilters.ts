@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { amiibos } from '../../data/amiibo';
+import { episodes } from '../../data/grindingcast';
+import { isGrindingCastUnlocked } from './GrindingCast';
 import { countByGenre, games as allGames, isPlatformId, platforms, type Game, type ShelfId } from '../../data/games';
 
 /** `null` = no console picked yet: nothing is listed until the user picks a cube. */
@@ -29,7 +31,11 @@ function pruneGenres(platform: PlatformFilter, genres: string[]): string[] {
 export function parseFilters(search: string): Filters {
   const params = new URLSearchParams(search);
   const consoleParam = params.get('console');
-  const platform: PlatformFilter = isPlatformId(consoleParam) || consoleParam === 'amiibo' ? consoleParam : null;
+  const platform: PlatformFilter =
+    isPlatformId(consoleParam) || consoleParam === 'amiibo' ? consoleParam
+    // A shared link never skips the password.
+    : consoleParam === 'grindingcast' && isGrindingCastUnlocked() ? consoleParam
+    : null;
   const genres = (params.get('genre') ?? '').split(',').map((g) => g.trim()).filter(Boolean);
   return { platform, genres: pruneGenres(platform, [...new Set(genres)]) };
 }
@@ -79,7 +85,7 @@ export function useGameFilters() {
   }, []);
 
   const platformCounts = useMemo(
-    () => new Map<ShelfId, number>([...platforms.map((p) => [p.id, gamesOn(p.id).length] as const), ['amiibo', amiibos.length]]),
+    () => new Map<ShelfId, number>([...platforms.map((p) => [p.id, gamesOn(p.id).length] as const), ['amiibo', amiibos.length], ['grindingcast', episodes.length]]),
     [],
   );
   const ownedCount = useMemo(() => allGames.filter((g) => g.status === 'owned').length, []);

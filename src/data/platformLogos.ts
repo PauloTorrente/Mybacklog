@@ -6,6 +6,7 @@ import switchLogo from '../assets/logos/switch.png';
 import threeDs from '../assets/logos/3ds.png';
 import threeDsStack from '../assets/logos/3ds-stack.png';
 import wii from '../assets/logos/wii.png';
+import grindingcast from '../assets/grindingcast/logo.webp';
 import type { ShelfId } from './games';
 
 /** Consoles without a logo file fall back to a text mark. */
@@ -16,6 +17,7 @@ export const platformLogos: Partial<Record<ShelfId, string>> = {
   wii,
   ps4: playstation,
   amiibo,
+  grindingcast,
 };
 
 /** "NINTENDO" over the big mark: the wide DS/3DS logos would be a thin strip on a square cube face. */
@@ -35,4 +37,5 @@ export const platformCubes: Record<ShelfId, { from: string; to: string; logo: 'f
   wii: { from: '#FFFFFF', to: '#EEF3F7', logo: 'plain' },
   ps4: { from: '#2F6FE4', to: '#003791', logo: 'white' },
   amiibo: { from: '#FFFFFF', to: '#F1F5F9', logo: 'plain' },
+  grindingcast: { from: '#F26A1B', to: '#C2410C', logo: 'fill' }, // the logo is a square on orange
 };

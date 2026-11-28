@@ -8,11 +8,13 @@ import { ProgressButton, ProgressPanel } from './ProgressPanel';
 import { PixCard } from './PixCard';
 import { DetailsTip } from './DetailsTip';
 import { GameGrid } from './GameGrid';
+import { GrindingCast, GrindingCastGate, isGrindingCastUnlocked } from './GrindingCast';
 import { GenreBar } from './GenreBar';
 import { GenreFilter } from './GenreFilter';
 import { PlatformCubes } from './PlatformCubes';
 import { ClearButton, Dream, Header, Panel, ResultsLine, Section, Title, Total } from './styles';
 import { useGameFilters } from './useGameFilters';
+import type { ShelfId } from '../../data/games';
 
 const Empty = styled(Panel)`
   display: grid;
@@ -115,6 +117,9 @@ export default function GameCollection() {
   // Genre tools stay folded away unless a genre filter is already active (e.g. from a shared link).
   const [genresOpen, setGenresOpen] = useState(selectedGenres > 0);
   const [progressOpen, setProgressOpen] = useState(false);
+  // GrindingCast asks for its password once per browser session.
+  const [gateOpen, setGateOpen] = useState(false);
+  const pick = (id: ShelfId) => (id === 'grindingcast' && !isGrindingCastUnlocked() ? setGateOpen(true) : f.setPlatform(id));
 
   // After a pick, bring the list into view if it opened below the fold (mostly on phones).
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -151,26 +156,40 @@ export default function GameCollection() {
       </Header>
 
       <AnimatePresence>{progressOpen && <ProgressPanel key="progress" onClose={() => setProgressOpen(false)} />}</AnimatePresence>
-      <DetailsTip show={platform !== null} />
+      <AnimatePresence>
+        {gateOpen && (
+          <GrindingCastGate
+            key="gate"
+            onCancel={() => setGateOpen(false)}
+            onUnlock={() => {
+              setGateOpen(false);
+              f.setPlatform('grindingcast');
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <DetailsTip show={platform !== null && platform !== 'grindingcast'} />
 
-      <PlatformCubes value={platform} counts={f.platformCounts} onChange={f.setPlatform} />
+      <PlatformCubes value={platform} counts={f.platformCounts} onChange={pick} />
 
       {/* Announces the result count to screen readers; the console card shows it on screen. */}
       <ResultsLine ref={statusRef} role="status" aria-live="polite" aria-atomic="true" className="visually-hidden">
-        {platform === 'amiibo' ? plural('amiibo.count', amiibos.length) : platform ? plural('games.count', f.results.length) : ''}
+        {platform === 'amiibo' ? plural('amiibo.count', amiibos.length) : platform === 'grindingcast' ? 'Agenda do GrindingCast' : platform ? plural('games.count', f.results.length) : ''}
       </ResultsLine>
 
       <AnimatePresence mode="wait">
         {platform && (
           <Results
-            key={platform === 'amiibo' ? 'amiibo' : 'results'}
+            key={platform === 'amiibo' || platform === 'grindingcast' ? platform : 'results'}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
           >
 
-            {platform === 'amiibo' ? (
+            {platform === 'grindingcast' ? (
+              <GrindingCast />
+            ) : platform === 'amiibo' ? (
               <AmiiboShelves />
             ) : f.results.length > 0 ? (
               // Keyed by console so each pick gets the full staggered entrance.

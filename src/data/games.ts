@@ -93,8 +93,8 @@ export const games: Game[] = rawPlatforms.flatMap((p) =>
 
 export const platformById = new Map(platforms.map((p) => [p.id, p]));
 
-/** A cube on the table: a console's game shelf, or the amiibo shelves. */
-export type ShelfId = PlatformId | 'amiibo';
+/** A cube on the table: a console's game shelf, the amiibo shelves, or the GrindingCast agenda (password). */
+export type ShelfId = PlatformId | 'amiibo' | 'grindingcast';
 
 export function isPlatformId(value: string | null): value is PlatformId {
   return value !== null && platformById.has(value as PlatformId);

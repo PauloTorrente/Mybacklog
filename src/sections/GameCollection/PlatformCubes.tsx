@@ -30,7 +30,7 @@ const Table = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2.5rem 3.5rem;
+  gap: 2.5rem 2.75rem;
   perspective: 900px;
 
   @media (max-width: ${({ theme }) => theme.bp.sm}) {
@@ -132,8 +132,12 @@ interface Props {
   onChange: (value: ShelfId) => void;
 }
 
-/** The consoles, then the amiibo cube at the end of the row. */
-const cubes: { id: ShelfId; name: string }[] = [...platforms.map((p) => ({ id: p.id, name: p.name })), { id: 'amiibo', name: 'amiibo' }];
+/** The consoles, then the amiibo cube, then GrindingCast (asks for a password) at the end of the row. */
+const cubes: { id: ShelfId; name: string }[] = [
+  ...platforms.map((p) => ({ id: p.id, name: p.name })),
+  { id: 'amiibo', name: 'amiibo' },
+  { id: 'grindingcast', name: 'GrindingCast' },
+];
 
 export function PlatformCubes({ value, counts, onChange }: Props) {
   const { t, plural } = useI18n();
@@ -157,7 +161,7 @@ export function PlatformCubes({ value, counts, onChange }: Props) {
               type="button"
               role="radio"
               aria-checked={active}
-              aria-label={`${p.name}, ${plural(p.id === 'amiibo' ? 'amiibo.count' : 'games.count', count)}`}
+              aria-label={`${p.name}, ${plural(p.id === 'amiibo' ? 'amiibo.count' : 'games.count', count)}${p.id === 'grindingcast' ? ', pede senha' : ''}`}
               tabIndex={active || (value === null && i === 0) ? 0 : -1}
               onClick={() => onChange(p.id)}
             >

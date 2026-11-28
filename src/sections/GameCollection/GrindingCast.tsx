@@ -804,7 +804,7 @@ export function GrindingCast() {
         <Legend aria-hidden="true">
           <span><i className="ep" /> Gravação prevista</span>
           <span><i className="dash" /> Quanto falta</span>
-          <span><i className="win" /> Folga até o prazo</span>
+          <span><i className="win" /> Prazo limite</span>
           <span><i className="now" /> Hoje</span>
           <span><i className="mt" /> Reunião</span>
         </Legend>
